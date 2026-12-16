@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAMZA STOR — فيديو شرح طريقة الاستخدام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #111827;
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #c88a2e;
+      --gold-light: #f5c36c;
+      --emerald: #10b981;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #fff;
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #f5c36c, #c88a2e);
+      color: #0f172a;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.1rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-1px); }
+    .btn-gold { background: var(--gold); border-color: transparent; }
+    .btn-gold:hover { background: #b07621; }
+    .btn-emerald { background: #059669; border-color: transparent; }
+    .btn-emerald:hover { background: #047857; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .player-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .canvas-wrap {
+      position: relative;
+      background: #020617;
+      aspect-ratio: 16 / 9;
+      width: 100%;
+    }
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .controls {
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+    .scene-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .scene-pill {
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scene-pill.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+    .progress-bar {
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      width: 100%;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold), var(--gold-light));
+      transition: width 0.1s linear;
+    }
+    .status-note {
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      font-size: 0.9rem;
+      color: #d1fae5;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="./" class="brand">
+        <span class="brand-mark">HS</span>
+        <span>فيديو شرح المتجر — HAMZA STOR</span>
+      </a>
+      <div class="actions">
+        <a href="./" class="btn">المتجر</a>
+        <a href="admin.html" class="btn">لوحة التحكم</a>
+        <button type="button" class="btn btn-gold" id="playPauseBtn">⏸ إيقاف مؤقت</button>
+        <button type="button" class="btn btn-emerald" id="exportVideoBtn">⬇ تحميل الفيديو للزبناء</button>
+      </div>
+    </div>
+
+    <div class="player-card">
+      <div class="canvas-wrap">
+        <canvas id="videoCanvas" width="1280" height="720"></canvas>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="controls">
+        <div class="scene-pills" id="scenePills"></div>
+        <div id="timeDisplay" style="font-weight:700; font-size:0.88rem; color:var(--muted);">00:00 / 00:36</div>
+      </div>
+    </div>
+
+    <div class="status-note">
+      <span id="exportStatus">
+        💡 تقدر تصيفط رابط هاد الصفحة مباشرة للكليان، أو تضغط على <strong>"تحميل الفيديو للزبناء"</strong> باش يتسجل كملف فيديو وتصيفطو فواتساب!
+      </span>
+      <button type="button" class="btn" id="copyLinkBtn" style="padding:0.45rem 0.85rem; font-size:0.82rem;">📋 نسخ رابط الفيديو</button>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const canvas = document.getElementById('videoCanvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1280;
+      const H = 720;
+
+      const SCENES = [
+        { id: 0, title: '1. الواجهة والعربية/الفرنسية', duration: 6000 },
+        { id: 1, title: '2. المقاسات والألوان والسلة', duration: 6000 },
+        { id: 2, title: '3. الطلب عند الاستلام + كوبون', duration: 6000 },
+        { id: 3, title: '4. المساعد الذكي وواتساب', duration: 6000 },
+        { id: 4, title: '5. لوحة التحكم + طباعة البون', duration: 6000 },
+        { id: 5, title: '6. إطلاق متجرك الخاص', duration: 6000 }
+      ];
+      const TOTAL_MS = SCENES.reduce((s, x) => s + x.duration, 0);
+
+      // Preload real product images from the store
+      const imgs = {};
+      const imgList = {
+        hero: 'images/hero-banner.jpg',
+        watch: 'images/smartwatch.svg',
+        earbuds: 'images/earbuds.jpg',
+        hoodie: 'images/hoodie.jpg',
+        perfume: 'images/perfume.jpg',
+        bag: 'images/leather-bag.jpg'
+      };
+      Object.entries(imgList).forEach(([k, src]) => {
+        const im = new Image();
+        im.src = src;
+        imgs[k] = im;
+      });
+
+      const pillsEl = document.getElementById('scenePills');
+      const progressFill = document.getElementById('progressFill');
+      const timeDisplay = document.getElementById('timeDisplay');
+      const playPauseBtn = document.getElementById('playPauseBtn');
+      const exportVideoBtn = document.getElementById('exportVideoBtn');
+      const exportStatus = document.getElementById('exportStatus');
+
+      pillsEl.innerHTML = SCENES.map((s, idx) =>
+        `<button type="button" class="scene-pill ${idx === 0 ? 'active' : ''}" data-scene="${idx}">${s.title}</button>`
+      ).join('');
+
+      let elapsed = 0;
+      let playing = true;
+      let lastTs = performance.now();
+      let isRecording = false;
+
+      function roundRect(x, y, w, h, r, fill, stroke) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+        if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+      }
+
+      function drawImageCover(img, x, y, w, h, r = 0) {
+        if (!img || !img.complete || img.naturalWidth === 0) return;
+        ctx.save();
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, r);
+        ctx.clip();
+        const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+        const dw = img.naturalWidth * scale;
+        const dh = img.naturalHeight * scale;
+        ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+        ctx.restore();
+      }
+
+      function drawCursor(x, y, clicking = false) {
+        ctx.save();
+        if (clicking) {
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(245, 195, 108, 0.35)';
+          ctx.fill();
+        }
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 18, y + 14);
+        ctx.lineTo(x + 7, y + 15);
+        ctx.lineTo(x + 11, y + 26);
+        ctx.lineTo(x + 6, y + 28);
+        ctx.lineTo(x + 2, y + 17);
+        ctx.lineTo(x - 5, y + 22);
+        ctx.closePath();
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawHeaderBar(sceneIdx, t) {
+        // Dark gradient background
+        const grad = ctx.createLinearGradient(0, 0, W, H);
+        grad.addColorStop(0, '#0f172a');
+        grad.addColorStop(1, '#1e293b');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle gold glow
+        const glow = ctx.createRadialGradient(980, 120, 10, 980, 120, 420);
+        glow.addColorStop(0, 'rgba(200, 138, 46, 0.22)');
+        glow.addColorStop(1, 'rgba(200, 138, 46, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // Top badge
+        roundRect(W - 310, 36, 260, 42, 21, 'rgba(200, 138, 46, 0.2)', 'rgba(245, 195, 108, 0.5)');
+        ctx.fillStyle = '#fde68a';
+        ctx.font = '700 18px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`الخطوة ${sceneIdx + 1} من ${SCENES.length} • HAMZA STOR`, W - 180, 64);
+      }
+
+      function drawFrame(sceneIdx, p) {
+        drawHeaderBar(sceneIdx, p);
+        const slideIn = Math.min(1, p * 3.5);
+        const ease = 1 - Math.pow(1 - slideIn, 3);
+
+        // Left side: interactive UI mockup window
+        const mx = 64;
+        const my = 110 + (1 - ease) * 30;
+        const mw = 650;
+        const mh = 490;
+        roundRect(mx, my, mw, mh, 22, '#fafaf8', 'rgba(255,255,255,0.2)');
+
+        // Window top bar
+        roundRect(mx, my, mw, 48, [22, 22, 0, 0], '#ffffff');
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 18px Plus Jakarta Sans, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('HAMZA STOR', mx + 24, my + 31);
+
+        // Right side: explanation title & bullets
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 38px Cairo, sans-serif';
+
+        if (sceneIdx === 0) {
+          ctx.fillText('واجهة متجر عصرية بلغتين', W - 54, 185);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('العربية (RTL) + الفرنسية (LTR) بضغطة واحدة', W - 54, 240);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ تصميم سريع ومتوافق مع الهاتف والحاسوب', W - 54, 315);
+          ctx.fillText('✓ بحث فوري وفلترة حسب الفئات والأثمنة', W - 54, 365);
+          ctx.fillText('✓ شريط توصيل مجاني ابتداءً من 300 درهم', W - 54, 415);
+
+          // Mockup hero & product cards
+          drawImageCover(imgs.hero, mx + 20, my + 64, mw - 40, 175, 14);
+          roundRect(mx + 20, my + 64, mw - 40, 175, 14, 'rgba(15,23,42,0.55)');
+          ctx.fillStyle = '#fff';
+          ctx.textAlign = 'right';
+          ctx.font = '800 22px Cairo, sans-serif';
+          ctx.fillText('أناقة، جودة، وتوصيل لباب الدار', mx + mw - 42, my + 135);
+          roundRect(mx + mw - 170, my + 160, 130, 38, 10, '#c88a2e');
+          ctx.fillStyle = '#fff';
+          ctx.font = '700 16px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('تسوّق الآن', mx + mw - 105, my + 185);
+
+          // Mini product cards
+          [
+            { img: imgs.watch, title: 'ساعة تيتانيوم', price: '449 DH', x: mx + 24 },
+            { img: imgs.earbuds, title: 'سماعات ANC', price: '289 DH', x: mx + 230 },
+            { img: imgs.perfume, title: 'عطر عود', price: '320 DH', x: mx + 436 }
+          ].forEach((c) => {
+            roundRect(c.x, my + 258, 190, 210, 14, '#ffffff', '#e7e5e4');
+            drawImageCover(c.img, c.x + 12, my + 268, 166, 120, 10);
+            ctx.fillStyle = '#111827';
+            ctx.font = '700 15px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(c.title, c.x + 95, my + 414);
+            ctx.fillStyle = '#c88a2e';
+            ctx.font = '800 16px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(c.price, c.x + 95, my + 444);
+          });
+
+          // Language pill toggle animation
+          const isFr = p > 0.55;
+          roundRect(mx + mw - 95, my + 10, 72, 28, 14, isFr ? '#0f172a' : '#f3f2ee', '#e7e5e4');
+          ctx.fillStyle = isFr ? '#fff' : '#111827';
+          ctx.font = '700 13px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(isFr ? 'العربية' : 'FR', mx + mw - 59, my + 29);
+          drawCursor(mx + mw - 55, my + 28, p > 0.5 && p < 0.62);
+        }
+
+        else if (sceneIdx === 1) {
+          ctx.fillText('اختيار المقاسات والألوان بسهولة', W - 54, 185);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('تجربة شراء واضحة بحال المتاجر العالمية', W - 54, 240);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ الزبون كيختار المقاس (S, M, L, XL) واللون', W - 54, 315);
+          ctx.fillText('✓ سلة جانبية كتحسب التوصيل المجاني أوتوماتيكياً', W - 54, 365);
+          ctx.fillText('✓ حفظ المفضلة والبيانات في «حسابي»', W - 54, 415);
+
+          // Product detail modal inside mockup
+          drawImageCover(imgs.hoodie, mx + 28, my + 78, 250, 290, 16);
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#111827';
+          ctx.font = '800 24px Cairo, sans-serif';
+          ctx.fillText('هودي قطني فاخر أوفرسايز', mx + mw - 30, my + 115);
+          ctx.fillStyle = '#c88a2e';
+          ctx.font = '800 26px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('279 DH', mx + mw - 30, my + 158);
+
+          // Sizes pills
+          ['S', 'M', 'L', 'XL'].forEach((s, idx) => {
+            const active = (p > 0.35 && s === 'L') || (p <= 0.35 && idx === 0);
+            const px = mx + 310 + idx * 72;
+            roundRect(px, my + 195, 58, 38, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
+            ctx.fillStyle = active ? '#fff' : '#111827';
+            ctx.font = '700 16px Plus Jakarta Sans, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(s, px + 29, my + 220);
+          });
+
+          // Colors pills
+          ['زيتوني', 'أسود', 'رمادي'].forEach((col, idx) => {
+            const active = (p > 0.6 && idx === 1) || (p <= 0.6 && idx === 0);
+            const px = mx + 310 + idx * 102;
+            roundRect(px, my + 260, 92, 36, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
+            ctx.fillStyle = active ? '#fff' : '#111827';
+            ctx.font = '700 14px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(col, px + 46, my + 284);
+          });
+
+          roundRect(mx + 310, my + 335, 300, 48, 12, '#c88a2e');
+          ctx.fillStyle = '#fff';
+          ctx.font = '700 18px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('أضف للسلة • L / أسود', mx + 460, my + 365);
+
+          // Free shipping bar at bottom
+          roundRect(mx + 28, my + 405, mw - 56, 56, 12, '#ecfdf5', '#99f6e4');
+          ctx.fillStyle = '#0f766e';
+          ctx.font = '700 17px Cairo, sans-serif';
+          ctx.fillText('🎉 مبروك! حصلت على توصيل مجاني (أكثر من 300 DH)', mx + mw / 2, my + 439);
+
+          drawCursor(mx + 480, my + 215, p > 0.3 && p < 0.42);
+        }
+
+        else if (sceneIdx === 2) {
+          ctx.fillText('إتمام الطلب السريع + كوبونات التخفيض', W - 54, 185);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('بدون تعقيد أو فتح حساب مسبق للزبون', W - 54, 240);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ الاسم + الهاتف + المدينة + العنوان فقط', W - 54, 315);
+          ctx.fillText('✓ الدفع عند الاستلام (COD) في جميع المدن المغربية', W - 54, 365);
+          ctx.fillText('✓ تطبيق أكواد الخصم مثل HAMZA10 (-10%)', W - 54, 415);
+
+          // Checkout form mockup
+          const fields = [
+            { label: 'الاسم الكامل:', val: 'حمزة المغربي', y: my + 80 },
+            { label: 'رقم الهاتف (واتساب):', val: '0682971561', y: my + 145 },
+            { label: 'المدينة والعنوان:', val: 'الدار البيضاء — المعاريف رقم 10', y: my + 210 }
+          ];
+          fields.forEach((f) => {
+            roundRect(mx + 40, f.y, mw - 80, 50, 10, '#ffffff', '#d6d3d1');
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#57534e';
+            ctx.font = '700 14px Cairo, sans-serif';
+            ctx.fillText(f.label, mx + mw - 55, f.y + 20);
+            ctx.fillStyle = '#111827';
+            ctx.font = '700 16px Cairo, sans-serif';
+            ctx.fillText(f.val, mx + mw - 55, f.y + 42);
+          });
+
+          // Promo coupon applied
+          roundRect(mx + 40, my + 280, mw - 80, 52, 10, '#ecfdf5', '#10b981');
+          ctx.fillStyle = '#065f46';
+          ctx.font = '800 18px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('✓ تم تطبيق كود HAMZA10 : خصم -45 د.م (المجموع: 404 د.م)', mx + mw / 2, my + 312);
+
+          roundRect(mx + 40, my + 355, mw - 80, 52, 12, '#111827');
+          ctx.fillStyle = '#fff';
+          ctx.font = '700 18px Cairo, sans-serif';
+          ctx.fillText('تأكيد الطلب (الدفع عند الاستلام)', mx + mw / 2, my + 387);
+
+          roundRect(mx + 40, my + 420, mw - 80, 48, 12, '#16a34a');
+          ctx.fillStyle = '#fff';
+          ctx.fillText('تأكيد وإرسال عبر واتساب ↗', mx + mw / 2, my + 450);
+        }
+
+        else if (sceneIdx === 3) {
+          ctx.fillText('الذكاء الاصطناعي IA وربط واتساب', W - 54, 185);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('مساعد ذكي كيجاوب الزبناء 24/24 ساعة', W - 54, 240);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ كيجاوب على الأسئلة: الأثمنة، التوصيل، وتتبع الطلب', W - 54, 315);
+          ctx.fillText('✓ رد تأكيد شخصي فوري بمجرد تسجيل الطلب', W - 54, 365);
+          ctx.fillText('✓ جاهز للربط مع Gemini و WhatsApp Cloud API', W - 54, 415);
+
+          // Chat UI mockup
+          roundRect(mx + 60, my + 70, mw - 120, 390, 18, '#ffffff', '#cbd5e1');
+          roundRect(mx + 60, my + 70, mw - 120, 54, [18, 18, 0, 0], '#0f172a');
+          ctx.fillStyle = '#fff';
+          ctx.font = '800 18px Cairo, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('🤖 مساعد HAMZA STOR الذكي', mx + mw / 2, my + 104);
+
+          // User bubble
+          roundRect(mx + 250, my + 145, 310, 48, 14, '#0f172a');
+          ctx.fillStyle = '#fff';
+          ctx.font = '600 16px Cairo, sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText('شحال ثمن التوصيل للدار البيضاء؟', mx + 540, my + 175);
+
+          // AI reply bubble
+          if (p > 0.25) {
+            roundRect(mx + 90, my + 215, 430, 95, 14, '#ecfdf5', '#99f6e4');
+            ctx.fillStyle = '#065f46';
+            ctx.font = '700 16px Cairo, sans-serif';
+            ctx.textAlign = 'right';
+            ctx.fillText('🚚 التوصيل بـ 35 درهم فقط (24-48 ساعة)،', mx + 500, my + 248);
+            ctx.fillText('ومجاني ابتداءً من 300 درهم! والدفع عند الاستلام.', mx + 500, my + 280);
+          }
+
+          // Order auto-reply badge
+          if (p > 0.55) {
+            roundRect(mx + 90, my + 335, 470, 96, 14, '#fef6e7', '#f5c36c');
+            ctx.fillStyle = '#92400e';
+            ctx.font = '800 16px Cairo, sans-serif';
+            ctx.fillText('✅ تأكيد طلب HS-1003 أرسل لواتساب التاجر:', mx + 540, my + 368);
+            ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
+            ctx.fillText('https://wa.me/212682971561', mx + 540, my + 402);
+          }
+        }
+
+        else if (sceneIdx === 4) {
+          ctx.fillText('لوحة تحكم شاملة للتاجر (Admin)', W - 54, 185);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 24px Cairo, sans-serif';
+          ctx.fillText('إدارة كاملة للمبيعات والمنتجات من الهاتف أو الحاسوب', W - 54, 240);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ متابعة المبيعات وتغيير حالة الطلب (مؤكد / في الطريق)', W - 54, 315);
+          ctx.fillText('✓ إضافة وتعديل المنتجات ورفع الصور والكوبونات', W - 54, 365);
+          ctx.fillText('✓ زر 🖨️ لطباعة ورقة التوصيل + ربط Meta & TikTok Pixel', W - 54, 415);
+
+          // Admin KPIs
+          [
+            { label: 'المبيعات', val: '1,053 DH', col: '#0f766e', x: mx + 30 },
+            { label: 'الطلبات', val: '3', col: '#111827', x: mx + 235 },
+            { label: 'المنتجات', val: '7', col: '#c88a2e', x: mx + 440 }
+          ].forEach((k) => {
+            roundRect(k.x, my + 72, 185, 92, 14, '#ffffff', '#e7e5e4');
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#57534e';
+            ctx.font = '700 15px Cairo, sans-serif';
+            ctx.fillText(k.label, k.x + 92, my + 105);
+            ctx.fillStyle = k.col;
+            ctx.font = '800 26px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(k.val, k.x + 92, my + 144);
+          });
+
+          // Orders rows
+          [
+            { code: 'HS-1003', cust: 'حمزة التجريبي • الدار البيضاء', total: '284 DH', st: 'قيد المراجعة', bg: '#fef3c7', fg: '#92400e', y: my + 190 },
+            { code: 'HS-1002', cust: 'سلمى بنعلي • الرباط', total: '320 DH', st: 'مؤكد', bg: '#dbeafe', fg: '#1e40af', y: my + 270 },
+            { code: 'HS-1001', cust: 'ياسين العلمي • الدار البيضاء', total: '449 DH', st: 'تم التوصيل', bg: '#d1fae5', fg: '#065f46', y: my + 350 }
+          ].forEach((o) => {
+            roundRect(mx + 30, o.y, mw - 60, 66, 12, '#ffffff', '#e7e5e4');
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#111827';
+            ctx.font = '800 16px Cairo, sans-serif';
+            ctx.fillText(`${o.code}  |  ${o.cust}`, mx + mw - 50, o.y + 28);
+            ctx.fillStyle = '#57534e';
+            ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(o.total, mx + mw - 50, o.y + 52);
+
+            roundRect(mx + 100, o.y + 16, 120, 34, 8, o.bg);
+            ctx.fillStyle = o.fg;
+            ctx.font = '700 14px Cairo, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText(o.st, mx + 160, o.y + 39);
+
+            roundRect(mx + 45, o.y + 16, 42, 34, 8, '#0f172a');
+            ctx.fillStyle = '#fff';
+            ctx.fillText('🖨️', mx + 66, o.y + 39);
+          });
+        }
+
+        else {
+          // Final CTA scene
+          ctx.fillText('متجرك الخاص بدون عمولة شهرية', W - 54, 195);
+          ctx.fillStyle = '#f5c36c';
+          ctx.font = '700 25px Cairo, sans-serif';
+          ctx.fillText('تسليم جاهز، سريع، ومهيأ للبيع من اليوم الأول', W - 54, 250);
+
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 22px Cairo, sans-serif';
+          ctx.fillText('✓ بدون اشتراك شهري أو اقتطاعات على المبيعات', W - 54, 325);
+          ctx.fillText('✓ ربط كامل برقم الواتساب والذكاء الاصطناعي', W - 54, 375);
+          ctx.fillText('✓ قابل للتعديل باسمك وشعارك ومنتجاتك', W - 54, 425);
+
+          // Showcase card on left
+          roundRect(mx + 25, my + 70, mw - 50, 390, 20, '#0f172a', 'rgba(245,195,108,0.45)');
+          drawImageCover(imgs.hero, mx + 45, my + 90, mw - 90, 210, 14);
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#fde68a';
+          ctx.font = '800 28px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('hamzastor.vercel.app', mx + mw / 2, my + 350);
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '700 19px Cairo, sans-serif';
+          ctx.fillText('واجهة المتجر + لوحة التحكم (/admin.html)', mx + mw / 2, my + 392);
+          ctx.fillStyle = '#10b981';
+          ctx.font = '700 18px Cairo, sans-serif';
+          ctx.fillText('WhatsApp: 0682971561', mx + mw / 2, my + 430);
+        }
+
+        // Bottom caption bar inside video
+        roundRect(64, H - 86, W - 128, 56, 14, 'rgba(15, 23, 42, 0.9)', 'rgba(255,255,255,0.14)');
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '700 20px Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        const captions = [
+          'شاهد المتجر: واجهة احترافية سريعة تدعم العربية والفرنسية والبحث المباشر',
+          'الزبون يختار المقاس واللون ويضيف للسلة مع حساب التوصيل المجاني تلقائياً',
+          'طلب سريع في 10 ثواني بالدفع عند الاستلام مع دعم كوبونات التخفيض',
+          'مساعد ذكي IA يجيب الزبناء ويربط كل طلب مباشرة برقم الواتساب ديالك',
+          'لوحة تحكم كاملة لإدارة الطلبات، المنتجات، الكوبونات، وطباعة بون التوصيل',
+          'احصل على متجرك الإلكتروني الخاص الآن وابدأ البيع بدون رسوم شهرية!'
+        ];
+        ctx.fillText(captions[sceneIdx], W / 2, H - 51);
+      }
+
+      function getSceneInfo(ms) {
+        let acc = 0;
+        for (let i = 0; i < SCENES.length; i++) {
+          const d = SCENES[i].duration;
+          if (ms < acc + d) {
+            return { idx: i, progress: (ms - acc) / d };
+          }
+          acc += d;
+        }
+        return { idx: SCENES.length - 1, progress: 1 };
+      }
+
+      function fmtSec(ms) {
+        const s = Math.floor(ms / 1000);
+        return `00:${String(s).padStart(2, '0')}`;
+      }
+
+      function tick(now) {
+        const dt = now - lastTs;
+        lastTs = now;
+        if (playing) {
+          elapsed += dt;
+          if (elapsed >= TOTAL_MS) {
+            elapsed = isRecording ? TOTAL_MS : 0;
+          }
+        }
+
+        const { idx, progress } = getSceneInfo(elapsed);
+        drawFrame(idx, progress);
+
+        progressFill.style.width = `${Math.min(100, (elapsed / TOTAL_MS) * 100)}%`;
+        timeDisplay.textContent = `${fmtSec(elapsed)} / ${fmtSec(TOTAL_MS)}`;
+
+        document.querySelectorAll('.scene-pill').forEach((btn, i) => {
+          btn.classList.toggle('active', i === idx);
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      pillsEl.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-scene]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-scene'));
+        elapsed = SCENES.slice(0, idx).reduce((s, x) => s + x.duration, 0);
+      });
+
+      playPauseBtn.addEventListener('click', () => {
+        playing = !playing;
+        playPauseBtn.textContent = playing ? '⏸ إيقاف مؤقت' : '▶ تشغيل';
+      });
+
+      document.getElementById('copyLinkBtn').addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          exportStatus.innerHTML = '✅ تم نسخ رابط الفيديو بنجاح! تقدر تصيفطو لأي كليان دابا.';
+        } catch {
+          exportStatus.textContent = window.location.href;
+        }
+      });
+
+      exportVideoBtn.addEventListener('click', () => {
+        if (typeof MediaRecorder === 'undefined' || !canvas.captureStream) {
+          exportStatus.textContent = '⚠️ المتصفح ديالك ما كيدعمش تسجيل الفيديو مباشرة. شارك الرابط مع الكليان!';
+          return;
+        }
+
+        const mimeCandidates = [
+          'video/mp4;codecs=avc1',
+          'video/mp4',
+          'video/webm;codecs=vp9',
+          'video/webm;codecs=vp8',
+          'video/webm'
+        ];
+        const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || '';
+        const ext = mimeType.includes('mp4') ? 'mp4' : 'webm';
+
+        const stream = canvas.captureStream(30);
+        const recorder = mimeType
+          ? new MediaRecorder(stream, { mimeType, videoBitsPerSecond: 4000000 })
+          : new MediaRecorder(stream);
+
+        const chunks = [];
+        recorder.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) chunks.push(ev.data); };
+        recorder.onstop = () => {
+          isRecording = false;
+          exportVideoBtn.disabled = false;
+          exportVideoBtn.textContent = '⬇ تحميل الفيديو للزبناء';
+          const blob = new Blob(chunks, { type: mimeType || 'video/webm' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `hamza-stor-guide.${ext}`;
+          a.click();
+          URL.revokeObjectURL(url);
+          exportStatus.innerHTML = `✅ تم تحميل الفيديو (<strong>hamza-stor-guide.${ext}</strong>) بنجاح! تقدر تصيفطو دابا فـ WhatsApp.`;
+        };
+
+        elapsed = 0;
+        playing = true;
+        isRecording = true;
+        playPauseBtn.textContent = '⏸ إيقاف مؤقت';
+        exportVideoBtn.disabled = true;
+        exportVideoBtn.textContent = '⏳ جاري تسجيل الفيديو (36 ثانية)...';
+        exportStatus.textContent = '🎥 كيتسجل الفيديو دابا من اللقطة 1 حتى 6 — تسنى 36 ثانية وغيتحمل أوتوماتيكياً...';
+
+        recorder.start(250);
+        setTimeout(() => {
+          if (recorder.state === 'recording') recorder.stop();
+        }, TOTAL_MS + 350);
+      });
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>
