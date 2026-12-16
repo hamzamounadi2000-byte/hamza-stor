@@ -318,10 +318,12 @@
         const ease = 1 - Math.pow(1 - slideIn, 3);
 
         // Left side: interactive UI mockup window
-        const mx = 64;
+        const mx = 56;
         const my = 110 + (1 - ease) * 30;
-        const mw = 650;
+        const mw = 600;
         const mh = 490;
+        const rightX = W - 48;
+        const rightMaxW = 550;
         roundRect(mx, my, mw, mh, 22, '#fafaf8', 'rgba(255,255,255,0.2)');
 
         // Window top bar
@@ -334,26 +336,26 @@
         // Right side: explanation title & bullets
         ctx.textAlign = 'right';
         ctx.fillStyle = '#ffffff';
-        ctx.font = '800 38px Cairo, sans-serif';
+        ctx.font = '800 32px Cairo, sans-serif';
 
         if (sceneIdx === 0) {
-          ctx.fillText('واجهة متجر عصرية بلغتين', W - 54, 185);
+          ctx.fillText('واجهة متجر عصرية بلغتين', rightX, 185, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 24px Cairo, sans-serif';
-          ctx.fillText('العربية (RTL) + الفرنسية (LTR) بضغطة واحدة', W - 54, 240);
+          ctx.font = '700 21px Cairo, sans-serif';
+          ctx.fillText('العربية (RTL) + الفرنسية (LTR) بضغطة واحدة', rightX, 236, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ تصميم سريع ومتوافق مع الهاتف والحاسوب', W - 54, 315);
-          ctx.fillText('✓ بحث فوري وفلترة حسب الفئات والأثمنة', W - 54, 365);
-          ctx.fillText('✓ شريط توصيل مجاني ابتداءً من 300 درهم', W - 54, 415);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ تصميم سريع ومتوافق مع الهاتف والحاسوب', rightX, 310, rightMaxW);
+          ctx.fillText('✓ بحث فوري وفلترة حسب الفئات والأثمنة', rightX, 358, rightMaxW);
+          ctx.fillText('✓ شريط توصيل مجاني ابتداءً من 300 درهم', rightX, 406, rightMaxW);
 
           // Mockup hero & product cards
           drawImageCover(imgs.hero, mx + 20, my + 64, mw - 40, 175, 14);
           roundRect(mx + 20, my + 64, mw - 40, 175, 14, 'rgba(15,23,42,0.55)');
           ctx.fillStyle = '#fff';
           ctx.textAlign = 'right';
-          ctx.font = '800 22px Cairo, sans-serif';
+          ctx.font = '800 20px Cairo, sans-serif';
           ctx.fillText('أناقة، جودة، وتوصيل لباب الدار', mx + mw - 42, my + 135);
           roundRect(mx + mw - 170, my + 160, 130, 38, 10, '#c88a2e');
           ctx.fillStyle = '#fff';
@@ -363,19 +365,19 @@
 
           // Mini product cards
           [
-            { img: imgs.watch, title: 'ساعة تيتانيوم', price: '449 DH', x: mx + 24 },
-            { img: imgs.earbuds, title: 'سماعات ANC', price: '289 DH', x: mx + 230 },
-            { img: imgs.perfume, title: 'عطر عود', price: '320 DH', x: mx + 436 }
+            { img: imgs.watch, title: 'ساعة تيتانيوم', price: '449 DH', x: mx + 20 },
+            { img: imgs.earbuds, title: 'سماعات ANC', price: '289 DH', x: mx + 211 },
+            { img: imgs.perfume, title: 'عطر عود', price: '320 DH', x: mx + 402 }
           ].forEach((c) => {
-            roundRect(c.x, my + 258, 190, 210, 14, '#ffffff', '#e7e5e4');
-            drawImageCover(c.img, c.x + 12, my + 268, 166, 120, 10);
+            roundRect(c.x, my + 258, 178, 210, 14, '#ffffff', '#e7e5e4');
+            drawImageCover(c.img, c.x + 12, my + 268, 154, 120, 10);
             ctx.fillStyle = '#111827';
             ctx.font = '700 15px Cairo, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(c.title, c.x + 95, my + 414);
+            ctx.fillText(c.title, c.x + 89, my + 414);
             ctx.fillStyle = '#c88a2e';
             ctx.font = '800 16px Plus Jakarta Sans, sans-serif';
-            ctx.fillText(c.price, c.x + 95, my + 444);
+            ctx.fillText(c.price, c.x + 89, my + 444);
           });
 
           // Language pill toggle animation
@@ -389,75 +391,75 @@
         }
 
         else if (sceneIdx === 1) {
-          ctx.fillText('اختيار المقاسات والألوان بسهولة', W - 54, 185);
+          ctx.fillText('اختيار المقاسات والألوان بسهولة', rightX, 185, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 24px Cairo, sans-serif';
-          ctx.fillText('تجربة شراء واضحة بحال المتاجر العالمية', W - 54, 240);
+          ctx.font = '700 21px Cairo, sans-serif';
+          ctx.fillText('تجربة شراء واضحة بحال المتاجر العالمية', rightX, 236, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ الزبون كيختار المقاس (S, M, L, XL) واللون', W - 54, 315);
-          ctx.fillText('✓ سلة جانبية كتحسب التوصيل المجاني أوتوماتيكياً', W - 54, 365);
-          ctx.fillText('✓ حفظ المفضلة والبيانات في «حسابي»', W - 54, 415);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ الزبون كيختار المقاس (S, M, L, XL) واللون', rightX, 310, rightMaxW);
+          ctx.fillText('✓ سلة جانبية كتحسب التوصيل المجاني أوتوماتيكياً', rightX, 358, rightMaxW);
+          ctx.fillText('✓ حفظ المفضلة والبيانات في «حسابي»', rightX, 406, rightMaxW);
 
           // Product detail modal inside mockup
-          drawImageCover(imgs.hoodie, mx + 28, my + 78, 250, 290, 16);
+          drawImageCover(imgs.hoodie, mx + 22, my + 78, 226, 290, 16);
           ctx.textAlign = 'right';
           ctx.fillStyle = '#111827';
-          ctx.font = '800 24px Cairo, sans-serif';
-          ctx.fillText('هودي قطني فاخر أوفرسايز', mx + mw - 30, my + 115);
+          ctx.font = '800 21px Cairo, sans-serif';
+          ctx.fillText('هودي قطني فاخر أوفرسايز', mx + mw - 24, my + 115);
           ctx.fillStyle = '#c88a2e';
-          ctx.font = '800 26px Plus Jakarta Sans, sans-serif';
-          ctx.fillText('279 DH', mx + mw - 30, my + 158);
+          ctx.font = '800 24px Plus Jakarta Sans, sans-serif';
+          ctx.fillText('279 DH', mx + mw - 24, my + 156);
 
           // Sizes pills
           ['S', 'M', 'L', 'XL'].forEach((s, idx) => {
             const active = (p > 0.35 && s === 'L') || (p <= 0.35 && idx === 0);
-            const px = mx + 310 + idx * 72;
-            roundRect(px, my + 195, 58, 38, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
+            const px = mx + 275 + idx * 68;
+            roundRect(px, my + 195, 56, 38, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
             ctx.fillStyle = active ? '#fff' : '#111827';
-            ctx.font = '700 16px Plus Jakarta Sans, sans-serif';
+            ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(s, px + 29, my + 220);
+            ctx.fillText(s, px + 28, my + 220);
           });
 
           // Colors pills
           ['زيتوني', 'أسود', 'رمادي'].forEach((col, idx) => {
             const active = (p > 0.6 && idx === 1) || (p <= 0.6 && idx === 0);
-            const px = mx + 310 + idx * 102;
-            roundRect(px, my + 260, 92, 36, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
+            const px = mx + 275 + idx * 96;
+            roundRect(px, my + 260, 86, 36, 10, active ? '#111827' : '#ffffff', '#d6d3d1');
             ctx.fillStyle = active ? '#fff' : '#111827';
             ctx.font = '700 14px Cairo, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(col, px + 46, my + 284);
+            ctx.fillText(col, px + 43, my + 284);
           });
 
-          roundRect(mx + 310, my + 335, 300, 48, 12, '#c88a2e');
+          roundRect(mx + 275, my + 335, 290, 48, 12, '#c88a2e');
           ctx.fillStyle = '#fff';
-          ctx.font = '700 18px Cairo, sans-serif';
+          ctx.font = '700 17px Cairo, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('أضف للسلة • L / أسود', mx + 460, my + 365);
+          ctx.fillText('أضف للسلة • L / أسود', mx + 420, my + 365);
 
           // Free shipping bar at bottom
-          roundRect(mx + 28, my + 405, mw - 56, 56, 12, '#ecfdf5', '#99f6e4');
+          roundRect(mx + 22, my + 405, mw - 44, 56, 12, '#ecfdf5', '#99f6e4');
           ctx.fillStyle = '#0f766e';
-          ctx.font = '700 17px Cairo, sans-serif';
+          ctx.font = '700 16px Cairo, sans-serif';
           ctx.fillText('🎉 مبروك! حصلت على توصيل مجاني (أكثر من 300 DH)', mx + mw / 2, my + 439);
 
-          drawCursor(mx + 480, my + 215, p > 0.3 && p < 0.42);
+          drawCursor(mx + 435, my + 215, p > 0.3 && p < 0.42);
         }
 
         else if (sceneIdx === 2) {
-          ctx.fillText('إتمام الطلب السريع + كوبونات التخفيض', W - 54, 185);
+          ctx.fillText('إتمام الطلب السريع + كوبونات التخفيض', rightX, 185, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 24px Cairo, sans-serif';
-          ctx.fillText('بدون تعقيد أو فتح حساب مسبق للزبون', W - 54, 240);
+          ctx.font = '700 21px Cairo, sans-serif';
+          ctx.fillText('بدون تعقيد أو فتح حساب مسبق للزبون', rightX, 236, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ الاسم + الهاتف + المدينة + العنوان فقط', W - 54, 315);
-          ctx.fillText('✓ الدفع عند الاستلام (COD) في جميع المدن المغربية', W - 54, 365);
-          ctx.fillText('✓ تطبيق أكواد الخصم مثل HAMZA10 (-10%)', W - 54, 415);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ الاسم + الهاتف + المدينة + العنوان فقط', rightX, 310, rightMaxW);
+          ctx.fillText('✓ الدفع عند الاستلام (COD) في جميع المدن المغربية', rightX, 358, rightMaxW);
+          ctx.fillText('✓ تطبيق أكواد الخصم مثل HAMZA10 (-10%)', rightX, 406, rightMaxW);
 
           // Checkout form mockup
           const fields = [
@@ -466,107 +468,107 @@
             { label: 'المدينة والعنوان:', val: 'الدار البيضاء — المعاريف رقم 10', y: my + 210 }
           ];
           fields.forEach((f) => {
-            roundRect(mx + 40, f.y, mw - 80, 50, 10, '#ffffff', '#d6d3d1');
+            roundRect(mx + 30, f.y, mw - 60, 50, 10, '#ffffff', '#d6d3d1');
             ctx.textAlign = 'right';
             ctx.fillStyle = '#57534e';
             ctx.font = '700 14px Cairo, sans-serif';
-            ctx.fillText(f.label, mx + mw - 55, f.y + 20);
+            ctx.fillText(f.label, mx + mw - 45, f.y + 20);
             ctx.fillStyle = '#111827';
             ctx.font = '700 16px Cairo, sans-serif';
-            ctx.fillText(f.val, mx + mw - 55, f.y + 42);
+            ctx.fillText(f.val, mx + mw - 45, f.y + 42);
           });
 
           // Promo coupon applied
-          roundRect(mx + 40, my + 280, mw - 80, 52, 10, '#ecfdf5', '#10b981');
+          roundRect(mx + 30, my + 280, mw - 60, 52, 10, '#ecfdf5', '#10b981');
           ctx.fillStyle = '#065f46';
-          ctx.font = '800 18px Cairo, sans-serif';
+          ctx.font = '800 17px Cairo, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('✓ تم تطبيق كود HAMZA10 : خصم -45 د.م (المجموع: 404 د.م)', mx + mw / 2, my + 312);
 
-          roundRect(mx + 40, my + 355, mw - 80, 52, 12, '#111827');
+          roundRect(mx + 30, my + 355, mw - 60, 52, 12, '#111827');
           ctx.fillStyle = '#fff';
-          ctx.font = '700 18px Cairo, sans-serif';
+          ctx.font = '700 17px Cairo, sans-serif';
           ctx.fillText('تأكيد الطلب (الدفع عند الاستلام)', mx + mw / 2, my + 387);
 
-          roundRect(mx + 40, my + 420, mw - 80, 48, 12, '#16a34a');
+          roundRect(mx + 30, my + 420, mw - 60, 48, 12, '#16a34a');
           ctx.fillStyle = '#fff';
           ctx.fillText('تأكيد وإرسال عبر واتساب ↗', mx + mw / 2, my + 450);
         }
 
         else if (sceneIdx === 3) {
-          ctx.fillText('الذكاء الاصطناعي IA وربط واتساب', W - 54, 185);
+          ctx.fillText('الذكاء الاصطناعي IA وربط واتساب', rightX, 185, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 24px Cairo, sans-serif';
-          ctx.fillText('مساعد ذكي كيجاوب الزبناء 24/24 ساعة', W - 54, 240);
+          ctx.font = '700 21px Cairo, sans-serif';
+          ctx.fillText('مساعد ذكي كيجاوب الزبناء 24/24 ساعة', rightX, 236, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ كيجاوب على الأسئلة: الأثمنة، التوصيل، وتتبع الطلب', W - 54, 315);
-          ctx.fillText('✓ رد تأكيد شخصي فوري بمجرد تسجيل الطلب', W - 54, 365);
-          ctx.fillText('✓ جاهز للربط مع Gemini و WhatsApp Cloud API', W - 54, 415);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ كيجاوب على الأسئلة: الأثمنة، التوصيل، وتتبع الطلب', rightX, 310, rightMaxW);
+          ctx.fillText('✓ رد تأكيد شخصي فوري بمجرد تسجيل الطلب', rightX, 358, rightMaxW);
+          ctx.fillText('✓ جاهز للربط مع Gemini و WhatsApp Cloud API', rightX, 406, rightMaxW);
 
           // Chat UI mockup
-          roundRect(mx + 60, my + 70, mw - 120, 390, 18, '#ffffff', '#cbd5e1');
-          roundRect(mx + 60, my + 70, mw - 120, 54, [18, 18, 0, 0], '#0f172a');
+          roundRect(mx + 45, my + 70, mw - 90, 390, 18, '#ffffff', '#cbd5e1');
+          roundRect(mx + 45, my + 70, mw - 90, 54, [18, 18, 0, 0], '#0f172a');
           ctx.fillStyle = '#fff';
           ctx.font = '800 18px Cairo, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText('🤖 مساعد HAMZA STOR الذكي', mx + mw / 2, my + 104);
 
           // User bubble
-          roundRect(mx + 250, my + 145, 310, 48, 14, '#0f172a');
+          roundRect(mx + 225, my + 145, 300, 48, 14, '#0f172a');
           ctx.fillStyle = '#fff';
-          ctx.font = '600 16px Cairo, sans-serif';
+          ctx.font = '600 15px Cairo, sans-serif';
           ctx.textAlign = 'right';
-          ctx.fillText('شحال ثمن التوصيل للدار البيضاء؟', mx + 540, my + 175);
+          ctx.fillText('شحال ثمن التوصيل للدار البيضاء؟', mx + 508, my + 175);
 
           // AI reply bubble
           if (p > 0.25) {
-            roundRect(mx + 90, my + 215, 430, 95, 14, '#ecfdf5', '#99f6e4');
+            roundRect(mx + 70, my + 215, 415, 95, 14, '#ecfdf5', '#99f6e4');
             ctx.fillStyle = '#065f46';
-            ctx.font = '700 16px Cairo, sans-serif';
+            ctx.font = '700 15px Cairo, sans-serif';
             ctx.textAlign = 'right';
-            ctx.fillText('🚚 التوصيل بـ 35 درهم فقط (24-48 ساعة)،', mx + 500, my + 248);
-            ctx.fillText('ومجاني ابتداءً من 300 درهم! والدفع عند الاستلام.', mx + 500, my + 280);
+            ctx.fillText('🚚 التوصيل بـ 35 درهم فقط (24-48 ساعة)،', mx + 465, my + 248);
+            ctx.fillText('ومجاني ابتداءً من 300 درهم! والدفع عند الاستلام.', mx + 465, my + 280);
           }
 
           // Order auto-reply badge
           if (p > 0.55) {
-            roundRect(mx + 90, my + 335, 470, 96, 14, '#fef6e7', '#f5c36c');
+            roundRect(mx + 70, my + 335, 455, 96, 14, '#fef6e7', '#f5c36c');
             ctx.fillStyle = '#92400e';
-            ctx.font = '800 16px Cairo, sans-serif';
-            ctx.fillText('✅ تأكيد طلب HS-1003 أرسل لواتساب التاجر:', mx + 540, my + 368);
+            ctx.font = '800 15px Cairo, sans-serif';
+            ctx.fillText('✅ تأكيد طلب HS-1003 أرسل لواتساب التاجر:', mx + 505, my + 368);
             ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
-            ctx.fillText('https://wa.me/212682971561', mx + 540, my + 402);
+            ctx.fillText('https://wa.me/212682971561', mx + 505, my + 402);
           }
         }
 
         else if (sceneIdx === 4) {
-          ctx.fillText('لوحة تحكم شاملة للتاجر (Admin)', W - 54, 185);
+          ctx.fillText('لوحة تحكم شاملة للتاجر (Admin)', rightX, 185, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 24px Cairo, sans-serif';
-          ctx.fillText('إدارة كاملة للمبيعات والمنتجات من الهاتف أو الحاسوب', W - 54, 240);
+          ctx.font = '700 21px Cairo, sans-serif';
+          ctx.fillText('إدارة كاملة للمبيعات والمنتجات من الهاتف أو الحاسوب', rightX, 236, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ متابعة المبيعات وتغيير حالة الطلب (مؤكد / في الطريق)', W - 54, 315);
-          ctx.fillText('✓ إضافة وتعديل المنتجات ورفع الصور والكوبونات', W - 54, 365);
-          ctx.fillText('✓ زر 🖨️ لطباعة ورقة التوصيل + ربط Meta & TikTok Pixel', W - 54, 415);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ متابعة المبيعات وتغيير حالة الطلب (مؤكد / في الطريق)', rightX, 310, rightMaxW);
+          ctx.fillText('✓ إضافة وتعديل المنتجات ورفع الصور والكوبونات', rightX, 358, rightMaxW);
+          ctx.fillText('✓ زر 🖨️ لطباعة ورقة التوصيل + ربط Meta & TikTok Pixel', rightX, 406, rightMaxW);
 
           // Admin KPIs
           [
-            { label: 'المبيعات', val: '1,053 DH', col: '#0f766e', x: mx + 30 },
-            { label: 'الطلبات', val: '3', col: '#111827', x: mx + 235 },
-            { label: 'المنتجات', val: '7', col: '#c88a2e', x: mx + 440 }
+            { label: 'المبيعات', val: '1,053 DH', col: '#0f766e', x: mx + 24 },
+            { label: 'الطلبات', val: '3', col: '#111827', x: mx + 215 },
+            { label: 'المنتجات', val: '7', col: '#c88a2e', x: mx + 406 }
           ].forEach((k) => {
-            roundRect(k.x, my + 72, 185, 92, 14, '#ffffff', '#e7e5e4');
+            roundRect(k.x, my + 72, 170, 92, 14, '#ffffff', '#e7e5e4');
             ctx.textAlign = 'center';
             ctx.fillStyle = '#57534e';
             ctx.font = '700 15px Cairo, sans-serif';
-            ctx.fillText(k.label, k.x + 92, my + 105);
+            ctx.fillText(k.label, k.x + 85, my + 105);
             ctx.fillStyle = k.col;
-            ctx.font = '800 26px Plus Jakarta Sans, sans-serif';
-            ctx.fillText(k.val, k.x + 92, my + 144);
+            ctx.font = '800 24px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(k.val, k.x + 85, my + 144);
           });
 
           // Orders rows
@@ -575,49 +577,49 @@
             { code: 'HS-1002', cust: 'سلمى بنعلي • الرباط', total: '320 DH', st: 'مؤكد', bg: '#dbeafe', fg: '#1e40af', y: my + 270 },
             { code: 'HS-1001', cust: 'ياسين العلمي • الدار البيضاء', total: '449 DH', st: 'تم التوصيل', bg: '#d1fae5', fg: '#065f46', y: my + 350 }
           ].forEach((o) => {
-            roundRect(mx + 30, o.y, mw - 60, 66, 12, '#ffffff', '#e7e5e4');
+            roundRect(mx + 24, o.y, mw - 48, 66, 12, '#ffffff', '#e7e5e4');
             ctx.textAlign = 'right';
             ctx.fillStyle = '#111827';
-            ctx.font = '800 16px Cairo, sans-serif';
-            ctx.fillText(`${o.code}  |  ${o.cust}`, mx + mw - 50, o.y + 28);
+            ctx.font = '800 15px Cairo, sans-serif';
+            ctx.fillText(`${o.code}  |  ${o.cust}`, mx + mw - 40, o.y + 28);
             ctx.fillStyle = '#57534e';
-            ctx.font = '700 15px Plus Jakarta Sans, sans-serif';
-            ctx.fillText(o.total, mx + mw - 50, o.y + 52);
+            ctx.font = '700 14px Plus Jakarta Sans, sans-serif';
+            ctx.fillText(o.total, mx + mw - 40, o.y + 52);
 
-            roundRect(mx + 100, o.y + 16, 120, 34, 8, o.bg);
+            roundRect(mx + 92, o.y + 16, 114, 34, 8, o.bg);
             ctx.fillStyle = o.fg;
-            ctx.font = '700 14px Cairo, sans-serif';
+            ctx.font = '700 13px Cairo, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(o.st, mx + 160, o.y + 39);
+            ctx.fillText(o.st, mx + 149, o.y + 39);
 
-            roundRect(mx + 45, o.y + 16, 42, 34, 8, '#0f172a');
+            roundRect(mx + 40, o.y + 16, 42, 34, 8, '#0f172a');
             ctx.fillStyle = '#fff';
-            ctx.fillText('🖨️', mx + 66, o.y + 39);
+            ctx.fillText('🖨️', mx + 61, o.y + 39);
           });
         }
 
         else {
           // Final CTA scene
-          ctx.fillText('متجرك الخاص بدون عمولة شهرية', W - 54, 195);
+          ctx.fillText('متجرك الخاص بدون عمولة شهرية', rightX, 195, rightMaxW);
           ctx.fillStyle = '#f5c36c';
-          ctx.font = '700 25px Cairo, sans-serif';
-          ctx.fillText('تسليم جاهز، سريع، ومهيأ للبيع من اليوم الأول', W - 54, 250);
+          ctx.font = '700 22px Cairo, sans-serif';
+          ctx.fillText('تسليم جاهز، سريع، ومهيأ للبيع من اليوم الأول', rightX, 246, rightMaxW);
 
           ctx.fillStyle = '#cbd5e1';
-          ctx.font = '600 22px Cairo, sans-serif';
-          ctx.fillText('✓ بدون اشتراك شهري أو اقتطاعات على المبيعات', W - 54, 325);
-          ctx.fillText('✓ ربط كامل برقم الواتساب والذكاء الاصطناعي', W - 54, 375);
-          ctx.fillText('✓ قابل للتعديل باسمك وشعارك ومنتجاتك', W - 54, 425);
+          ctx.font = '600 19px Cairo, sans-serif';
+          ctx.fillText('✓ بدون اشتراك شهري أو اقتطاعات على المبيعات', rightX, 320, rightMaxW);
+          ctx.fillText('✓ ربط كامل برقم الواتساب والذكاء الاصطناعي', rightX, 368, rightMaxW);
+          ctx.fillText('✓ قابل للتعديل باسمك وشعارك ومنتجاتك', rightX, 416, rightMaxW);
 
           // Showcase card on left
-          roundRect(mx + 25, my + 70, mw - 50, 390, 20, '#0f172a', 'rgba(245,195,108,0.45)');
-          drawImageCover(imgs.hero, mx + 45, my + 90, mw - 90, 210, 14);
+          roundRect(mx + 22, my + 70, mw - 44, 390, 20, '#0f172a', 'rgba(245,195,108,0.45)');
+          drawImageCover(imgs.hero, mx + 40, my + 90, mw - 80, 210, 14);
           ctx.textAlign = 'center';
           ctx.fillStyle = '#fde68a';
-          ctx.font = '800 28px Plus Jakarta Sans, sans-serif';
+          ctx.font = '800 26px Plus Jakarta Sans, sans-serif';
           ctx.fillText('hamzastor.vercel.app', mx + mw / 2, my + 350);
           ctx.fillStyle = '#ffffff';
-          ctx.font = '700 19px Cairo, sans-serif';
+          ctx.font = '700 18px Cairo, sans-serif';
           ctx.fillText('واجهة المتجر + لوحة التحكم (/admin.html)', mx + mw / 2, my + 392);
           ctx.fillStyle = '#10b981';
           ctx.font = '700 18px Cairo, sans-serif';
