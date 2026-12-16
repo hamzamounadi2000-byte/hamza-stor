@@ -65,6 +65,11 @@
       .replace(/'/g, '&#39;');
   }
 
+  function imgSrc(url) {
+    if (!url) return 'images/smartwatch.svg';
+    return url.startsWith('/images/') || url.startsWith('/uploads/') ? url.slice(1) : url;
+  }
+
   function formatPrice(value) {
     return `${Number(value).toFixed(0)} ${t('currency')}`;
   }
@@ -190,7 +195,7 @@
       return `
         <article class="product-card">
           <div class="product-media" data-view-id="${esc(p.id)}">
-            <img src="${esc(p.imageUrl)}" alt="${esc(name)}" loading="lazy" />
+            <img src="${esc(imgSrc(p.imageUrl))}" alt="${esc(name)}" loading="lazy" />
             ${badge ? `<span class="product-badge">${esc(badge)}</span>` : ''}
             ${discount > 0 ? `<span class="discount-badge">-${discount}%</span>` : ''}
             <button type="button" class="wishlist-btn ${isWish ? 'active' : ''}" data-wish-id="${esc(p.id)}" aria-label="Wishlist">
@@ -316,7 +321,7 @@
       const variantText = formatVariantLabel(item);
       return `
         <div class="cart-item">
-          <img src="${esc(item.imageUrl)}" alt="${esc(title)}" />
+          <img src="${esc(imgSrc(item.imageUrl))}" alt="${esc(title)}" />
           <div>
             <div style="display:flex; justify-content:space-between; gap:0.5rem;">
               <strong style="font-size:0.93rem;">${esc(title)}<small style="color:var(--ink-muted); font-weight:600;">${esc(variantText)}</small></strong>
@@ -397,7 +402,7 @@
     document.getElementById('detailModalTitle').textContent = name;
     document.getElementById('detailModalBody').innerHTML = `
       <div class="detail-grid">
-        <img src="${esc(p.imageUrl)}" alt="${esc(name)}" class="detail-img" />
+        <img src="${esc(imgSrc(p.imageUrl))}" alt="${esc(name)}" class="detail-img" />
         <div style="display:flex; flex-direction:column; gap:0.85rem;">
           <div style="display:flex; align-items:center; justify-content:space-between;">
             <span class="rating-pill">★ ${Number(p.rating || 4.8).toFixed(1)} (${p.reviewsCount || 12})</span>
@@ -920,7 +925,7 @@
     box.innerHTML = favProducts.map((p) => `
       <div class="fav-item">
         <div class="fav-item-left">
-          <img src="${esc(p.imageUrl)}" alt="" />
+          <img src="${esc(imgSrc(p.imageUrl))}" alt="" />
           <div>
             <strong>${esc(productName(p))}</strong>
             <div style="color:var(--accent-hover); font-weight:800;">${esc(formatPrice(p.price))}</div>

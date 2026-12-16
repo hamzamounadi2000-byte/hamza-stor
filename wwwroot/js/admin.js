@@ -57,6 +57,11 @@
       .replace(/'/g, '&#39;');
   }
 
+  function imgSrc(url) {
+    if (!url) return 'images/smartwatch.svg';
+    return url.startsWith('/images/') || url.startsWith('/uploads/') ? url.slice(1) : url;
+  }
+
   function showToast(msg) {
     els.toast.textContent = msg;
     els.toast.classList.add('show');
@@ -185,7 +190,7 @@
 
     els.productsTbody.innerHTML = products.map((p) => `
       <tr>
-        <td><img src="${esc(p.imageUrl)}" class="thumb" alt="" /></td>
+        <td><img src="${esc(imgSrc(p.imageUrl))}" class="thumb" alt="" /></td>
         <td><strong>${esc(p.nameAr)}</strong><br><small style="color:var(--ink-muted);">${esc(p.nameFr)}</small></td>
         <td>${esc(p.category)}</td>
         <td><strong>${Number(p.price).toFixed(0)} DH</strong></td>
@@ -270,7 +275,7 @@
     document.getElementById('prodBadgeFr').value = product && product.badgeFr ? product.badgeFr : '';
     document.getElementById('prodSizes').value = product && product.sizes ? product.sizes.join(', ') : '';
     document.getElementById('prodColors').value = product && product.colors ? product.colors.join(', ') : '';
-    document.getElementById('prodImageUrl').value = product ? product.imageUrl : '/images/smartwatch.svg';
+    document.getElementById('prodImageUrl').value = product ? product.imageUrl : 'images/smartwatch.svg';
     document.getElementById('prodFeatured').checked = product ? Boolean(product.featured) : false;
     document.getElementById('prodImageFile').value = '';
 
